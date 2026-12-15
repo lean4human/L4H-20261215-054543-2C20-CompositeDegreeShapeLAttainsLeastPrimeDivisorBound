@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a composite integer $d$ and a finite connected simple $d$-regular graph $G$ of shape $(L)$ such that $\\kappa(G)=p(d)$?",
+      "id": "existence-and-finite-simple-graphs",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (n d : ℕ) (G : SimpleGraph (Fin n)) (U : Finset (Fin n)) (adj : DecidableRel G.Adj),\n    letI := adj\n    2 ≤ d ∧ ¬ Nat.Prime d ∧ G.Connected ∧ (∀ v, G.degree v = d) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "composite integer $d$",
+      "id": "composite-valency",
+      "lean_fragment": "    2 ≤ d ∧ ¬ Nat.Prime d ∧ G.Connected ∧ (∀ v, G.degree v = d) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "finite connected simple $d$-regular graph $G$",
+      "id": "connected-and-regular",
+      "lean_fragment": "  ∃ (n d : ℕ) (G : SimpleGraph (Fin n)) (U : Finset (Fin n)) (adj : DecidableRel G.Adj),\n    letI := adj\n    2 ≤ d ∧ ¬ Nat.Prime d ∧ G.Connected ∧ (∀ v, G.degree v = d) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In shape $(L)$ the full automorphism group $\\operatorname{Aut}(G)$, consisting of all adjacency-preserving vertex permutations, has exactly two vertex orbits $U,W$ and exactly two orbits on unordered edges.",
+      "id": "full-group-and-vertex-orbits",
+      "lean_fragment": "def BasicPotocnikShapeL {V : Type*} (G : SimpleGraph V) (U : Finset V) : Prop :=\n  (∀ (f : G ≃g G) (v : V), f v ∈ U ↔ v ∈ U) ∧\n  (∀ {u v : V}, (u ∈ U ↔ v ∈ U) → ∃ f : G ≃g G, f u = v) ∧\n  (∀ {u v : V}, u ∉ U → v ∉ U → ¬ G.Adj u v) ∧\n  (∃ u ∈ U, ∃ v ∈ U, G.Adj u v) ∧\n  (∃ u ∈ U, ∃ w ∉ U, G.Adj u w) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "One edge orbit consists of the edges inside $U$ and the other consists of the edges joining $U$ to $W$.",
+      "id": "two-unordered-edge-orbits",
+      "lean_fragment": "  (∀ {u v : V}, u ∉ U → v ∉ U → ¬ G.Adj u v) ∧\n  (∃ u ∈ U, ∃ v ∈ U, G.Adj u v) ∧\n  (∃ u ∈ U, ∃ w ∉ U, G.Adj u w) ∧\n  (∀ {u v x y : V}, u ∈ U → v ∈ U → x ∈ U → y ∈ U →\n    G.Adj u v → G.Adj x y → ∃ f : G ≃g G,\n      (f u = x ∧ f v = y) ∨ (f u = y ∧ f v = x)) ∧\n  (∀ {u w x z : V}, u ∈ U → w ∉ U → x ∈ U → z ∉ U →\n    G.Adj u w → G.Adj x z → ∃ f : G ≃g G, f u = x ∧ f w = z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both subtypes are allowed. In $(L_1)$ some automorphism interchanges the endpoints of an edge inside $U$. In $(L_2)$ no such edge can be reversed by an automorphism.",
+      "id": "both-shape-l-subtypes",
+      "lean_fragment": "  (∀ {u v x y : V}, u ∈ U → v ∈ U → x ∈ U → y ∈ U →\n    G.Adj u v → G.Adj x y → ∃ f : G ≃g G,\n      (f u = x ∧ f v = y) ∨ (f u = y ∧ f v = x)) ∧\n  (∀ {u w x z : V}, u ∈ U → w ∉ U → x ∈ U → z ∉ U →\n    G.Adj u w → G.Adj x z → ∃ f : G ≃g G, f u = x ∧ f w = z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $d\\ge2$, let $p(d)$ be the least prime divisor of $d$.",
+      "id": "least-prime-divisor",
+      "lean_fragment": "    2 ≤ d ∧ ¬ Nat.Prime d ∧ G.Connected ∧ (∀ v, G.degree v = d) ∧\n      BasicPotocnikShapeL G U ∧ BasicPotocnikVertexConnectivity G = Nat.minFac d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a connected noncomplete graph $G$, let $\\kappa(G)$ be the least number of vertices whose deletion leaves a disconnected induced subgraph. Set $\\kappa(K_n)=n-1$ for the complete graph on $n$ vertices.",
+      "id": "vertex-connectivity",
+      "lean_fragment": "def BasicPotocnikSeparates {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (C : Finset V) : Prop :=\n  (Finset.univ \\ C).card ≤ 1 ∨ ¬ (G.induce {v | v ∉ C}).Preconnected\n\nnoncomputable def BasicPotocnikVertexConnectivity {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : ℕ :=\n  sInf {k | ∃ C : Finset V, C.card = k ∧ BasicPotocnikSeparates G C}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $\\kappa(G)=p(d)$?",
+      "id": "attainment-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (n d : ℕ) (G : SimpleGraph (Fin n)) (U : Finset (Fin n)) (adj : DecidableRel G.Adj),\n    letI := adj\n    2 ≤ d ∧ ¬ Nat.Prime d ∧ G.Connected ∧ (∀ v, G.degree v = d) ∧\n      BasicPotocnikShapeL G U ∧ BasicPotocnikVertexConnectivity G = Nat.minFac d",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5c92dc8226f7ef29a30ff5e3dec44e5d0a6f18c3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states a single existence proposition with the full automorphism group, two unordered edge orbits, and both subtypes of shape L.",
+      "credit": "Nino Bašić and Primož Potočnik posed the question in Section 6 of Connectivity of graphs with two edge orbits, arXiv:2612.18646v1. Trureturing contributors later established the strict lower bound in ShapeL.lean.",
+      "motivation": "The authors ask whether a finite connected regular graph with shape L can attain the least-prime-divisor lower bound at composite degree.",
+      "statement": "Does there exist a composite integer $d$ and a finite connected simple $d$-regular graph $G$ of shape $(L)$ such that $\\kappa(G)=p(d)$?",
+      "title": "Can Composite-Degree Shape L Graphs Attain the Least Prime Divisor Bound?"
+    },
+    "zh": {
+      "contribution": "Lean 将该问表述为一个存在命题，采用全自同构群和两个无向边轨道，并覆盖形状 L 的两个子型。",
+      "credit": "Nino Bašić 与 Primož Potočnik 在《Connectivity of graphs with two edge orbits》arXiv:2612.18646v1 第 6 节提出此问。Trureturing 贡献者其后在 ShapeL.lean 给出严格下界。",
+      "motivation": "原作者询问，合数度数的有限连通正则图能否在形状 L 下达到最小素因子下界。",
+      "statement": "是否存在合数 $d$ 和一个形状为 $(L)$ 的有限连通简单 $d$ 正则图 $G$，使得 $\\kappa(G)=p(d)$？",
+      "title": "合数度数的形状 L 图能否达到最小素因子下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054543-2C20-CompositeDegreeShapeLAttainsLeastPrimeDivisorBound",
+  "review_scope": {
+    "boundary_cases": "d≥2 与非素条件选出合数。形状 L 排除完全图。对非完全图，真正断连删点数至多 n−2。完全图值按 n−1 约定。",
+    "correspondence": {
+      "conclusion": "存在这样的 G 使 κ(G)=p(d)。上游严格下界可推出这个存在命题的否定。",
+      "correspondence": "Fin n 是有限顶点集的重编号。U 与其补集表达两顶点轨道，内边允许两种端点像。分隔集取最小基数，Nat.minFac d 表达 p(d)。",
+      "definitions": "第 1 节规定有限简单图、顶点连通度和最小素因子。第 2 节引理 7(L) 及图 1 确定全自同构群的两个顶点轨道、两个无向边轨道和两个子型。",
+      "hypotheses": "Target.lean 第 28–31 行保留有限、简单、连通、d 正则，且 d 为合数。BasicPotocnikShapeL 保留全群作用及两类边的存在和传递性。",
+      "reviewer": "site-review-Cv7ibfEgQPSj78DLU_WBrTc51Ol6fLv3OiyxPC8hEuY",
+      "scope": "复核限于合数度数的第一问。论文定理 2 的 Case I 在 κ<d 时提供该下界，推论 3 给出素数度数下形状 L 的 κ=d=p(d)。精确最小值是下一问。",
+      "source_statement": "Bašić 与 Potočnik，arXiv:2612.18646v1，第 6 节印刷页 15 第 2 段第一问，原句为 “We do not know whether the bound p(d) can be attained by a graph of shape (L).” 冻结 README 第 5 行将其写为存在问题。"
+    },
+    "dependencies": "冻结目标仅导入 Mathlib。固定上游 ShapeL.lean 经 Fragments.lean、Connectivity.lean 使用 Model.lean 中同一分隔和连通度定义。题面的双语公式以站点锁定的 KaTeX 0.19.1 逐式核对。",
+    "domains": "n、d、连通度和最小素因子都在 ℕ。任意有限简单图可重编号到 Fin n，并采用可判定邻接。轨道作用在整张图上。",
+    "nonvacuity": "固定 ShapeL.lean 第 508–515 行的 exists_degree_four_shapeL 给出一个有限连通四正则形状 L 图，顶点连通度为三。它满足图的假设。",
+    "preparer": "site-publication-5c92dc8226f7ef29a30ff5e3dec44e5d0a6f18c3",
+    "reviewer": "site-review-Cv7ibfEgQPSj78DLU_WBrTc51Ol6fLv3OiyxPC8hEuY",
+    "source_sha256": "a50634fcc4a799cfe80ab0a97dfc324669412f61ec6d5696945afc3934da0561",
+    "target_digest": "a80a5b0b81a77d2aad61724caa51ac02239bffc168d6b53689d400b992370d60"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nino Bašić",
+      "Primož Potočnik"
+    ],
+    "locator": "Section 6, printed page 15, paragraph 2, the sentence asking whether the least prime divisor bound is attained in shape L.",
+    "path": "README.md",
+    "prior_credit": "Bašić and Potočnik posed the attainment question. Their Theorem 2 gives the original lower bound. Trureturing contributors subsequently ruled out attainment at every composite degree by proving a stronger lower bound in ShapeL.lean, as recorded in issue 44420.",
+    "revision": "5c92dc8226f7ef29a30ff5e3dec44e5d0a6f18c3",
+    "sha256": "a50634fcc4a799cfe80ab0a97dfc324669412f61ec6d5696945afc3934da0561"
+  },
+  "source_digest": "a50634fcc4a799cfe80ab0a97dfc324669412f61ec6d5696945afc3934da0561",
+  "sources": {
+    "README.md": {
+      "sha256": "a50634fcc4a799cfe80ab0a97dfc324669412f61ec6d5696945afc3934da0561"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\n\n/-- The two vertex orbits and the two unordered edge orbits of shape (L). -/\ndef BasicPotocnikShapeL {V : Type*} (G : SimpleGraph V) (U : Finset V) : Prop :=\n  (∀ (f : G ≃g G) (v : V), f v ∈ U ↔ v ∈ U) ∧\n  (∀ {u v : V}, (u ∈ U ↔ v ∈ U) → ∃ f : G ≃g G, f u = v) ∧\n  (∀ {u v : V}, u ∉ U → v ∉ U → ¬ G.Adj u v) ∧\n  (∃ u ∈ U, ∃ v ∈ U, G.Adj u v) ∧\n  (∃ u ∈ U, ∃ w ∉ U, G.Adj u w) ∧\n  (∀ {u v x y : V}, u ∈ U → v ∈ U → x ∈ U → y ∈ U →\n    G.Adj u v → G.Adj x y → ∃ f : G ≃g G,\n      (f u = x ∧ f v = y) ∨ (f u = y ∧ f v = x)) ∧\n  (∀ {u w x z : V}, u ∈ U → w ∉ U → x ∈ U → z ∉ U →\n    G.Adj u w → G.Adj x z → ∃ f : G ≃g G, f u = x ∧ f w = z)\n\ndef BasicPotocnikSeparates {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (C : Finset V) : Prop :=\n  (Finset.univ \\ C).card ≤ 1 ∨ ¬ (G.induce {v | v ∉ C}).Preconnected\n\nnoncomputable def BasicPotocnikVertexConnectivity {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : ℕ :=\n  sInf {k | ∃ C : Finset V, C.card = k ∧ BasicPotocnikSeparates G C}\n\n/-- Bašić and Potočnik, arXiv:2612.18646v1, §6, p. 15, paragraph 2. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (n d : ℕ) (G : SimpleGraph (Fin n)) (U : Finset (Fin n)) (adj : DecidableRel G.Adj),\n    letI := adj\n    2 ≤ d ∧ ¬ Nat.Prime d ∧ G.Connected ∧ (∀ v, G.degree v = d) ∧\n      BasicPotocnikShapeL G U ∧ BasicPotocnikVertexConnectivity G = Nat.minFac d\n",
+    "state": "preparing",
+    "target_digest": "a80a5b0b81a77d2aad61724caa51ac02239bffc168d6b53689d400b992370d60"
+  },
+  "target_id": "proposition"
+}

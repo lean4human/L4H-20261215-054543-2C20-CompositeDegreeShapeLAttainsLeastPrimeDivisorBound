@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "连通和形状条件排除空图。两类边实际存在，满足论文第 1 节至少一条边的约定。",
+      "clause": "existence-and-finite-simple-graphs",
+      "conclusion": "正命题要求存在满足这些条件的同一个图。",
+      "definitions": "SimpleGraph (Fin n) 是无自环、邻接对称的有限简单图。任意有限顶点集可经等价重编号到 Fin n，保留邻接、全自同构作用、度数和删点后可达性。",
+      "dependencies": "Target.lean 第 1、27–31 行的 Mathlib、Fin 和 SimpleGraph。",
+      "hypotheses": "见证须满足同一合取中的连通、正则、形状和连通度条件。",
+      "nonvacuity": "上游 ShapeL.lean 第 508–515 行的度数四例子给出符合图论假设的图，连通度为三。",
+      "quantifiers": "存在自然数 n、d、图 G、顶点子集 U 和邻接可判定实例 adj。n 和 U 分别给出顶点规模和轨道的表示。",
+      "scope_and_credit": "Bašić 与 Potočnik，arXiv:2612.18646v1，第 6 节印刷页 15 第 2 段第一问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小可能合数为 4。论文推论 3 在素数度数下另给形状 L 的 κ=d=p(d)。",
+      "clause": "composite-valency",
+      "conclusion": "审查范围是合数度数下的可达性。",
+      "definitions": "2 ≤ d 与 ¬ Nat.Prime d 的合取精确刻画正合数。度数本身是自然数。",
+      "dependencies": "论文第 1 节定理 2 和推论 3、第 6 节对 Case I 的引用。上游 ShapeL.lean 第 155–158 行要求完全相同的 hd 和 hcomp。",
+      "hypotheses": "下界排除 0 和 1，非素数条件排除全部素数。",
+      "nonvacuity": "d=4 满足这两个算术条件。",
+      "quantifiers": "同一个存在量化的自然数 d 用于合数条件、每个顶点的度数及最后的最小素因子。",
+      "scope_and_credit": "Bašić 与 Potočnik，arXiv:2612.18646v1，第 6 节印刷页 15 第 2 段第一问。论文第 6 节讨论的是定理 2 的 Case I 中的下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "连通、形状及公共度数条件同时作用于同一个图。",
+      "clause": "connected-and-regular",
+      "conclusion": "连通和正则各自作为图的必要条件保留。",
+      "definitions": "G.Connected 是整个图连通，∀ v, G.degree v = d 指公共度数为 d。",
+      "dependencies": "Target.lean 第 28–30 行。Solution.lean 第 9–11 行恢复同一个 adj，hconn 和 hreg 逐项传入上游定理。",
+      "hypotheses": "邻接可判定见证 adj 由 letI 用在度数表达式中。",
+      "nonvacuity": "四点匹配与三点独立集的连接有七个顶点，每个匹配顶点的度为 1+3，每个独立集顶点的度为 4。",
+      "quantifiers": "G 是存在见证，正则性对 G 的每个顶点量化。",
+      "scope_and_credit": "Bašić 与 Potočnik，arXiv:2612.18646v1，第 6 节印刷页 15 第 2 段第一问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "完全图的全群在非空顶点集上传递，故完全图满足不了这两轨道条件。",
+      "clause": "full-group-and-vertex-orbits",
+      "conclusion": "每侧内部传递，且两侧互不混合，恰为全群的两个顶点轨道。",
+      "definitions": "U 为给定的有限子集，W 为其补集。SimpleGraph 的自同构是保持邻接的顶点置换。",
+      "dependencies": "Target.lean 第 6–11 行。ShapeL.lean 第 39–44 行逐项对应，Solution.lean 第 14–19 行构造字段。",
+      "hypotheses": "跨边见证保证 U 与 W 都有顶点。全群保持 U，故也保持 W。",
+      "nonvacuity": "内部边和跨边见证共同确保作用的两类顶点均存在。",
+      "quantifiers": "保持性量化所有 f : G ≃g G 和所有顶点。同侧任意两点之间存在这样的自同构。",
+      "scope_and_credit": "Bašić 与 Potočnik，arXiv:2612.18646v1，第 2 节引理 7(L)。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "仅跨边的情形因内边见证排除。含补集内边的情形由第 9 行排除。",
+      "clause": "two-unordered-edge-orbits",
+      "conclusion": "两类边各自传递且不能互相映送，恰是两个无向边轨道。",
+      "definitions": "内边两端在 U。跨边有且仅有一端在 U。同一条无向跨边可用其 U 端规范记序。",
+      "dependencies": "Target.lean 第 9–16 行与 ShapeL.lean 第 42–49 行。Solution.lean 第 17–21 行映射对应字段。",
+      "hypotheses": "补集无内边，全群保持 U。内边映射容许两种端点对应，跨边映射以 U 端相配。",
+      "nonvacuity": "第 10、11 行明确提供两类边的见证。",
+      "quantifiers": "两类边各存在一条。同类任意两条边之间存在自同构。",
+      "scope_and_credit": "Bašić 与 Potočnik，arXiv:2612.18646v1，第 2 节引理 7(L)。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "是否存在端点反转均可满足无向内边传递。",
+      "clause": "both-shape-l-subtypes",
+      "conclusion": "形状谓词覆盖 L₁ 与 L₂。上游证明的最后两支分别处理两种端点对应。",
+      "definitions": "引理 7 和图 1 以是否有自同构反转内边区分半边型 L₁ 和环型 L₂。因内边传递，该性质由一条内边决定。",
+      "dependencies": "Target.lean 第 10、12–16 行与 ShapeL.lean 第 45–49、325–339 行。",
+      "hypotheses": "只要求无向内边传递。对同一条边，保序对应可由恒等自同构见证。",
+      "nonvacuity": "第 10 行保证有内边，其是否可反转有明确含义。",
+      "quantifiers": "内边传递性对两条内边量化，存在实现一组端点对应的全群元素。",
+      "scope_and_credit": "Bašić 与 Potočnik，arXiv:2612.18646v1，第 2 节引理 7(L) 及图 1。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d=0、1 已由左侧条件排除。",
+      "clause": "least-prime-divisor",
+      "conclusion": "目标等式右端精确表达 p(d)。",
+      "definitions": "在 d≥2 时，Nat.minFac d 是 d 的最小素因子。",
+      "dependencies": "Target.lean 第 30–31 行和 ShapeL.lean 第 155–164 行。",
+      "hypotheses": "2 ≤ d 确保在数学定义的适用域内。",
+      "nonvacuity": "例如 d=4 时最小素因子为 2。",
+      "quantifiers": "p(d) 使用存在见证中的同一个 d。",
+      "scope_and_credit": "Bašić 与 Potočnik，arXiv:2612.18646v1，第 1 节定理 2 前对 p(d) 的定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "非空完全图的任何剩余诱导图均 Preconnected，所以只有剩余至多一点的分支，最小值为 n−1。空图由题设排除。",
+      "clause": "vertex-connectivity",
+      "conclusion": "有限自然数下确界取到。对非完全图选一对不相邻点，删去其中一个点的邻居会留下这两点且使该点孤立，代价至多 n−2。剩余至多一点的分支需至少删 n−1 点，故不影响最小断连删点数。",
+      "definitions": "Finset.univ 的差集给出剩余顶点，诱导图的 Preconnected 表示任意两剩余顶点间可达。对至少两点，否定 Preconnected 就是断连。",
+      "dependencies": "Target.lean 第 18–24 行与 Model.lean 第 110–117 行在重命名并展开分隔定义后逐项相同。Connectivity.lean 第 140–157 行给出完全图值，Fragments.lean 第 120–141 行在 κ<d 时排除剩余至多一点的分支。",
+      "hypotheses": "原题图有限连通。连通度两边共享 Fintype 和 DecidableEq。DecidableRel G.Adj 供正则性及上游计数使用。",
+      "nonvacuity": "C=Finset.univ 总满足第一支。Connectivity.lean 第 85–92 行证明候选基数集非空且下确界达到。",
+      "quantifiers": "BasicPotocnikSeparates 接受任意有限删点集 C。BasicPotocnikVertexConnectivity 对有分隔集见证的全部自然数基数取下确界。",
+      "scope_and_credit": "Bašić 与 Potočnik，arXiv:2612.18646v1，第 1 节顶点连通度定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "这一条固定第一问的等式，题面的范围止于可达性。",
+      "clause": "attainment-equality",
+      "conclusion": "冻结目标询问等号能否达到。否证候选从同一见证导出 Nat.minFac d + 1 ≤ Nat.minFac d。",
+      "definitions": "等式左端为最小顶点分隔集的基数，右端为 Nat.minFac d。",
+      "dependencies": "Target.lean 第 27–31 行，Solution.lean 第 7–26 行，上游 ShapeL.lean 第 155–158 行。",
+      "hypotheses": "同一见证满足合数、连通、正则和形状 L。",
+      "nonvacuity": "度数四的上游例子满足图的假设，连通度三大于最小素因子二。",
+      "quantifiers": "等式同时约束存在见证中的 G 与 d。",
+      "scope_and_credit": "Bašić 与 Potočnik，arXiv:2612.18646v1，第 6 节印刷页 15 第 2 段第一问。后续严格下界归于 Trureturing 贡献者，同版管理详情已将该固定声明登记为 prior-solution。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "63f25de0201d649c419a522a43adc9e32178ebd031aa8e68d3331ee0ff2e76b6",
+  "repository": "lean4human/L4H-20261215-054543-2C20-CompositeDegreeShapeLAttainsLeastPrimeDivisorBound",
+  "reviewer_operation": "site-review-Cv7ibfEgQPSj78DLU_WBrTc51Ol6fLv3OiyxPC8hEuY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "论文第 1 节、引理 7(L)、图 1、定理 2 与推论 3 一起确定第 6 节第一问的对象和合数语境。冻结等式的真或假均直接回答该问。英文题面和假设逐字匹配 README 与同版管理回读。中文用同版 translations.zh 核对。KaTeX 0.19.1 对英文 5 项题面公式和 16 项假设公式、中文 5 项题面公式和 17 项假设公式均成功输出 HTML 和 MathML。公式内的逗号分隔两个轨道，题末问号保留在公式外。完全图阶数和两子型数字均为下标，≥、等号和减号含义一致。管理员回读仍标记原题为 open-question，并另以 prior-solution 归功固定上游严格下界。",
+  "source_digest": "a50634fcc4a799cfe80ab0a97dfc324669412f61ec6d5696945afc3934da0561",
+  "target_id": "proposition"
+}
