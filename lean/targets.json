@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054543-2C20-CompositeDegreeShapeLAttainsLeastPrimeDivisorBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a80a5b0b81a77d2aad61724caa51ac02239bffc168d6b53689d400b992370d60",
+      "source": {
+        "revision": "5c92dc8226f7ef29a30ff5e3dec44e5d0a6f18c3",
+        "path": "README.md",
+        "sha256": "a50634fcc4a799cfe80ab0a97dfc324669412f61ec6d5696945afc3934da0561",
+        "authors": [
+          "Nino Bašić",
+          "Primož Potočnik"
+        ],
+        "locator": "Section 6, printed page 15, paragraph 2, the sentence asking whether the least prime divisor bound is attained in shape L.",
+        "prior_credit": "Bašić and Potočnik posed the attainment question. Their Theorem 2 gives the original lower bound. Trureturing contributors subsequently ruled out attainment at every composite degree by proving a stronger lower bound in ShapeL.lean, as recorded in issue 44420."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a composite integer $d$ and a finite connected simple $d$-regular graph $G$ of shape $(L)$ such that $\\kappa(G)=p(d)$?",
+          "title": "Can Composite-Degree Shape L Graphs Attain the Least Prime Divisor Bound?",
+          "value": "Turns the authors’ attainment question into a single existence proposition with both shape L subtypes and the full automorphism group."
+        },
+        "zh": {
+          "statement": "是否存在合数 $d$ 和一个形状为 $(L)$ 的有限连通简单 $d$ 正则图 $G$，使得 $\\kappa(G)=p(d)$？",
+          "title": "合数度数的形状 L 图能否达到最小素因子下界",
+          "value": "将作者的可达性问题精确写成存在命题，覆盖形状 L 的两个子型，并明确使用全自同构群。"
+        }
+      }
+    }
+  }
 }
